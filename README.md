@@ -60,7 +60,7 @@ Alice  --- x_A  over h_BA --->  Bob     Bob  --- x_A_hat + s  over h_AB --->  Al
 ```
 
 1. Alice sends a random probe on carrier $n$; Bob receives $y_{B,n}=h_{BA,n}x_{A,n}+w_{B,n}$ and Eve receives $y_{EA,n}$.
-2. Bob forms the estimate $\hat{x}_{A,n}$ and echoes $\hat{x}_{A,n}+s_n$ (probe estimate plus secret message $s_n$); Alice receives $y_{A,n}=h_{AB,n}(\hat{x}_{A,n}+s_n)+w_{A,n}$ and Eve receives $y_{EB,n}$.
+2. Bob forms the estimate $`\hat{x}_{A,n}`$ and echoes $`\hat{x}_{A,n}+s_n`$ (probe estimate plus secret message $`s_n`$); Alice receives $`y_{A,n}=h_{AB,n}(\hat{x}_{A,n}+s_n)+w_{A,n}`$ and Eve receives $`y_{EB,n}`$.
 3. Pairing chooses which probe carrier feeds which echo carrier: policy-1 keeps the original order; policy-2 sorts both by gain and pairs strongest with strongest; policy-3 pairs strongest probe with weakest echo.
 4. Policy-4 allocates the echo power at Bob by solving $\max_{p_{B,n}} C_{s,\text{steep}}$ s.t. $\sum_n p_{B,n}\le N p_B$ through the KKT/bisection routine (Algorithm 3), cutting power from carriers whose secrecy rate would be zero and using the statistics of Eve's CSI for $l_n$.
 5. Policy-5 adds probe-power allocation at Alice over the carriers Bob kept active, either uniformly (policy-5) or by water-filling on $|h_{BA,n}|^2$ (policy-6); the two give nearly the same AASR, so the cheaper uniform variant is used.
